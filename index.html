@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Resultados (RAR) - Junho 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f3f4f6;
+        }
+        h1, h2, h3, .font-poppins {
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Paleta Neutra/Institucional (Azul Escuro/Slate) para anonimização */
+        .bg-primary {
+            background-color: #1e3a8a; /* blue-900 */
+        }
+        .text-primary {
+            color: #1e3a8a;
+        }
+        .border-primary {
+            border-color: #1e3a8a;
+        }
+        .tab-active {
+            border-bottom: 3px solid #1e3a8a;
+            color: #1e3a8a;
+            background-color: rgba(30, 58, 138, 0.05);
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Estilos padronizados para as tabelas de dados */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        .data-table th {
+            background-color: #f8f9fa;
+            text-align: left;
+            padding: 12px 10px;
+            font-weight: 600;
+            color: #4b5563;
+            border-bottom: 2px solid #e5e7eb;
+            white-space: nowrap;
+        }
+        .data-table td {
+            padding: 10px;
+            border-bottom: 1px solid #e5e7eb;
+            color: #374151;
+        }
+        .data-table tr:hover {
+            background-color: #f9fafb;
+        }
+        .data-table td.numeric {
+            text-align: right;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="bg-white sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <div class="bg-primary w-12 h-12 rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-inner">RJ</div>
+                    <div>
+                        <span class="font-poppins font-bold text-xl text-gray-800 block leading-tight">Relatório Institucional</span>
+                        <span class="text-xs text-gray-500 uppercase font-semibold tracking-wider">Resultados da Operação</span>
+                    </div>
+                </div>
+                <nav class="hidden md:flex space-x-2 h-full items-center text-sm font-semibold uppercase tracking-wider">
+                    <button onclick="showSection('visao-geral')" class="nav-btn tab-active px-4 py-7 transition-all duration-300 hover:text-blue-800" id="btn-visao-geral">Visão Geral</button>
+                    <button onclick="showSection('regionais')" class="nav-btn px-4 py-7 transition-all duration-300 hover:text-blue-800" id="btn-regionais">Entradas & Base</button>
+                    <button onclick="showSection('financeiro')" class="nav-btn px-4 py-7 transition-all duration-300 hover:text-blue-800" id="btn-financeiro">Metas & Performance</button>
+                    <button onclick="showSection('equipe')" class="nav-btn px-4 py-7 transition-all duration-300 hover:text-blue-800" id="btn-equipe">Equipe & Produtividade</button>
+                </nav>
+                <div class="md:hidden">
+                    <button class="text-primary p-2"><i class="fa-solid fa-bars text-2xl"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        
+        <!-- SECÇÃO: VISÃO GERAL -->
+        <section id="visao-geral" class="content-section active">
+            <div class="bg-primary text-white py-12">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h2 class="text-3xl font-bold mb-2">RAR - JUNHO 2026</h2>
+                    <p class="text-blue-200 text-lg">Consolidação de Dados: Abril, Maio e Junho (Fechamento)</p>
+                </div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 py-10 space-y-8">
+                <!-- Big Numbers: Encerrados (Junho com histórico) -->
+                <h3 class="font-bold text-gray-800 text-xl border-l-4 border-primary pl-3">Performance de Encerramentos (Junho)</h3>
+                <div class="grid md:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-gray-800">
+                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider">Total Encerrados</p>
+                        <p class="text-4xl font-bold text-gray-800 mt-2">1.505</p>
+                        <p class="text-xs text-gray-400 mt-2 font-medium">Abr: 1.205 | Mai: 1.458</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-emerald-500">
+                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider">Favoráveis</p>
+                        <p class="text-4xl font-bold text-emerald-600 mt-2">1.043</p>
+                        <p class="text-xs text-gray-400 mt-2 font-medium">Abr: 1.056 | Mai: 1.167</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-red-500">
+                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider">Desfavoráveis</p>
+                        <p class="text-4xl font-bold text-red-600 mt-2">387</p>
+                        <p class="text-xs text-gray-400 mt-2 font-medium">Abr: 120 | Mai: 260</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-blue-500">
+                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider">Acordos Consolidados</p>
+                        <p class="text-4xl font-bold text-blue-600 mt-2">75</p>
+                        <p class="text-xs text-gray-400 mt-2 font-medium">Abr: 29 | Mai: 31 <br><span class="text-[10px]">(Junho: 55 Pré / 20 Pós)</span></p>
+                    </div>
+                </div>
+
+                <!-- Processos Ativos e Defesas ENTER -->
+                <div class="grid md:grid-cols-3 gap-8 mt-8">
+                    <div class="md:col-span-2 bg-white p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-center">
+                        <h3 class="font-bold text-gray-800 mb-6 flex items-center gap-2">
+                            <i class="fa-solid fa-scale-balanced text-primary"></i> Volume Processual Global (Junho)
+                        </h3>
+                        <div class="grid grid-cols-3 gap-6">
+                            <div class="bg-blue-50 p-4 rounded-xl text-center border border-blue-100">
+                                <p class="text-[11px] text-gray-500 mb-1 uppercase font-semibold">Base Ativa</p>
+                                <p class="text-3xl font-bold text-primary">23.152</p>
+                            </div>
+                            <div class="bg-blue-50 p-4 rounded-xl text-center border border-blue-100">
+                                <p class="text-[11px] text-gray-500 mb-1 uppercase font-semibold">Entradas do Mês</p>
+                                <p class="text-3xl font-bold text-primary">2.211</p>
+                            </div>
+                            <div class="bg-emerald-50 p-4 rounded-xl text-center border border-emerald-100 flex flex-col justify-center">
+                                <p class="text-[11px] text-emerald-700 mb-1 uppercase font-bold">Taxa de Encerramento</p>
+                                <p class="text-3xl font-bold text-emerald-600">68%</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-2xl shadow-sm flex flex-col justify-center items-center text-center border border-gray-100 border-t-4 border-indigo-500">
+                        <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-shield-halved text-2xl text-indigo-600"></i>
+                        </div>
+                        <h3 class="text-4xl font-bold text-gray-800">965</h3>
+                        <p class="text-gray-500 font-bold uppercase text-sm mt-2">Defesas ENTER (Jun)</p>
+                        <div class="mt-4 text-xs font-medium text-gray-500 w-full rounded p-2">
+                            Abr: 547 | Mai: 789
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Novos KPIs Operacionais: SLA, Obrigações e Bloqueios -->
+                <h3 class="font-bold text-gray-800 text-xl border-l-4 border-teal-600 pl-3 mt-10">Qualidade e Cumprimento de Obrigações (Junho)</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex items-start gap-4">
+                        <div class="bg-teal-100 p-3 rounded-lg text-teal-700"><i class="fa-solid fa-file-signature text-xl"></i></div>
+                        <div>
+                            <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Obrigação de Fazer</p>
+                            <p class="text-2xl font-black text-gray-800">90% <span class="text-sm font-normal text-gray-500">cumprimento</span></p>
+                            <p class="text-[10px] text-gray-400 mt-2 leading-tight">Nota: Casos pendentes aguardam liberação de documentos pelo cliente.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex items-start gap-4">
+                        <div class="bg-green-100 p-3 rounded-lg text-green-700"><i class="fa-solid fa-money-bill-transfer text-xl"></i></div>
+                        <div class="w-full">
+                            <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Obrigação de Pagar</p>
+                            <div class="flex justify-between items-end mt-2">
+                                <div><p class="text-lg font-bold text-green-600">75,3%</p><p class="text-[10px] text-gray-500">No Prazo (739)</p></div>
+                                <div><p class="text-lg font-bold text-red-500">24,6%</p><p class="text-[10px] text-gray-500">Atraso (242)</p></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex items-start gap-4">
+                        <div class="bg-orange-100 p-3 rounded-lg text-orange-700"><i class="fa-solid fa-lock text-xl"></i></div>
+                        <div>
+                            <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Bloqueios Judiciais</p>
+                            <p class="text-2xl font-black text-gray-800">39 <span class="text-sm font-normal text-gray-500">identificados</span></p>
+                            <p class="text-xs text-orange-600 mt-2 font-semibold">TMA Resolução: 40 dias</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detalhamento de Prejuízos (Multas) -->
+                <div class="bg-white rounded-2xl shadow-sm border border-red-200 overflow-hidden mt-6">
+                    <div class="bg-red-50 px-6 py-4 border-b border-red-100 flex justify-between items-center">
+                        <h3 class="font-bold text-red-800 text-lg"><i class="fa-solid fa-triangle-exclamation mr-2"></i> Prejuízos Processuais — Multas (Junho)</h3>
+                        <span class="text-xs font-bold bg-white text-red-600 px-3 py-1 rounded border border-red-200 shadow-sm">Batimento Diário Ativado</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Processo</th>
+                                    <th>Tipo</th>
+                                    <th>Valor da Multa</th>
+                                    <th>Responsável</th>
+                                    <th>Motivo / Justificativa</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="font-mono text-gray-600">314534</td>
+                                    <td><span class="bg-purple-100 text-purple-800 text-[10px] font-bold px-2 py-0.5 rounded">OBF</span></td>
+                                    <td class="font-bold text-red-600">R$ 2.900,00</td>
+                                    <td class="font-semibold text-gray-800">BSM (Bruna)</td>
+                                    <td class="text-gray-600">Tratativa em atraso</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-mono text-gray-600">179283</td>
+                                    <td><span class="bg-indigo-100 text-indigo-800 text-[10px] font-bold px-2 py-0.5 rounded">OBP</span></td>
+                                    <td class="font-bold text-red-600">R$ 189,30</td>
+                                    <td class="font-semibold text-gray-800">BSM (Bruna)</td>
+                                    <td class="text-gray-600">Tratativa em atraso</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-mono text-gray-600">301652</td>
+                                    <td><span class="bg-indigo-100 text-indigo-800 text-[10px] font-bold px-2 py-0.5 rounded">OBP</span></td>
+                                    <td class="font-bold text-red-600">R$ 404,53</td>
+                                    <td class="font-semibold text-gray-800">BSM (Bruna)</td>
+                                    <td class="text-gray-600">Tratativa em atraso</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-mono text-gray-600">309248</td>
+                                    <td><span class="bg-indigo-100 text-indigo-800 text-[10px] font-bold px-2 py-0.5 rounded">OBP</span></td>
+                                    <td class="font-bold text-red-600">R$ 1.425,82</td>
+                                    <td class="font-semibold text-gray-800">BSM (Bruna)</td>
+                                    <td class="text-gray-600">Tratativa em atraso</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Explicação Batimento Diário -->
+                    <div class="p-5 bg-red-50 border-t border-red-200">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-shield-cat text-red-600 text-lg mt-0.5"></i>
+                            <div>
+                                <h4 class="text-sm font-bold text-red-800 uppercase tracking-wider mb-1">Plano de Ação: Batimento Diário Ativado</h4>
+                                <p class="text-xs text-red-700 leading-relaxed">
+                                    <strong>Solução implementada para evitar novas intercorrências:</strong> Foi ativada uma rotina de batimento diário realizada ativamente pela <strong>coordenação e liderança operacional</strong>. Esta ação consiste em auditar minuciosamente <strong>todos os pareceres</strong> elaborados pela equipe, assegurando o cumprimento dos prazos para as obrigações (OBF/OBP) e mitigando assim o risco de novas multas por atraso nas tratativas.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detalhamento de Audiências e Sustentações -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden mt-10">
+                    <div class="bg-orange-50 px-6 py-4 border-b border-orange-100 flex justify-between items-center">
+                        <h3 class="font-bold text-orange-800 text-lg"><i class="fa-regular fa-calendar-check mr-2"></i> Evolução de Audiências e Sustentações Orais</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th class="text-left">Mês</th>
+                                    <th class="text-center font-bold text-gray-800 bg-gray-50">Total Audiências</th>
+                                    <th class="text-center text-primary">Por Advogado Interno</th>
+                                    <th class="text-center text-gray-500">Por Correspondente</th>
+                                    <th class="text-center font-bold text-gray-800 border-l border-gray-200 bg-gray-50">Sustentações (Req / Realizadas)</th>
+                                    <th class="text-center text-primary">Sust. Advogado</th>
+                                    <th class="text-center text-gray-500">Sust. Correspondente</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="font-bold text-gray-800">Junho</td>
+                                    <td class="text-center font-bold text-lg bg-gray-50">1.173</td>
+                                    <td class="text-center text-primary font-semibold">449 <span class="text-[10px] text-gray-400 block">(38,2%)</span></td>
+                                    <td class="text-center text-gray-600">724 <span class="text-[10px] text-gray-400 block">(61,8%)</span></td>
+                                    <td class="text-center font-bold border-l border-gray-200 text-lg bg-gray-50">8 <span class="text-xs text-gray-500 font-normal">req</span> / 6 <span class="text-xs text-gray-500 font-normal">real.</span></td>
+                                    <td class="text-center text-gray-400">0</td>
+                                    <td class="text-center text-gray-600 font-semibold">6</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-bold text-gray-600">Maio</td>
+                                    <td class="text-center font-bold bg-gray-50">1.342</td>
+                                    <td class="text-center text-primary">476 <span class="text-[10px] text-gray-400 block">(35,4%)</span></td>
+                                    <td class="text-center text-gray-500">866 <span class="text-[10px] text-gray-400 block">(64,6%)</span></td>
+                                    <td class="text-center font-bold border-l border-gray-200 text-lg bg-gray-50">6</td>
+                                    <td class="text-center text-gray-400">0</td>
+                                    <td class="text-center text-gray-500 font-semibold">6</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-bold text-gray-600">Abril</td>
+                                    <td class="text-center font-bold bg-gray-50">1.230</td>
+                                    <td class="text-center text-primary">161 <span class="text-[10px] text-gray-400 block">(13,1%)</span></td>
+                                    <td class="text-center text-gray-500">1.069 <span class="text-[10px] text-gray-400 block">(86,9%)</span></td>
+                                    <td class="text-center font-bold border-l border-gray-200 text-lg bg-gray-50">2</td>
+                                    <td class="text-center text-gray-400">0</td>
+                                    <td class="text-center text-gray-500 font-semibold">2</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Detalhe Sustentações Junho -->
+                    <div class="p-4 bg-gray-50 border-t border-gray-200">
+                        <p class="text-xs font-bold text-gray-600 uppercase mb-3">Resultado das Sustentações Orais (Junho)</p>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="text-xs bg-red-100 text-red-800 border border-red-200 px-3 py-1.5 rounded font-mono">0823716-23.2025... (Desf - Corresp)</span>
+                            <span class="text-xs bg-red-100 text-red-800 border border-red-200 px-3 py-1.5 rounded font-mono">0806684-45.2025... (Desf - Corresp)</span>
+                            <span class="text-xs bg-red-100 text-red-800 border border-red-200 px-3 py-1.5 rounded font-mono">3000124-97.2023... (Desf - Corresp)</span>
+                            <span class="text-xs bg-red-100 text-red-800 border border-red-200 px-3 py-1.5 rounded font-mono">3005629-73.2025... (Desf - Corresp)</span>
+                            <span class="text-xs bg-red-100 text-red-800 border border-red-200 px-3 py-1.5 rounded font-mono">3001121-37.2025... (Desf - Corresp)</span>
+                            <span class="text-xs bg-red-100 text-red-800 border border-red-200 px-3 py-1.5 rounded font-mono">0801332-44.2022... (Desf - Corresp)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detalhamento de Pendências de Pauta -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden mt-8">
+                    <div class="bg-yellow-50 px-6 py-4 border-b border-yellow-100 flex justify-between items-center">
+                        <h3 class="font-bold text-yellow-800 text-lg"><i class="fa-solid fa-clock-rotate-left mr-2"></i> Evolução de Pendências de Pauta por Responsável</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th class="text-left">Responsável</th>
+                                    <th class="text-center font-bold text-yellow-700 bg-yellow-50/50">Pendências Junho</th>
+                                    <th class="text-center text-gray-500">Pendências Maio</th>
+                                    <th class="text-center text-gray-500">Pendências Abril</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-yellow-100/50 border-b-2 border-yellow-200">
+                                    <td class="text-gray-800 font-bold">TOTAL GERAL</td>
+                                    <td class="text-center text-yellow-700 text-lg font-bold bg-yellow-50/50">21</td>
+                                    <td class="text-center text-gray-700 font-bold">21</td>
+                                    <td class="text-center text-gray-700 font-bold">81</td>
+                                </tr>
+                                <tr><td class="font-semibold">GHME</td><td class="text-center font-bold text-gray-800 bg-yellow-50/20">13</td><td class="text-center text-gray-500">8</td><td class="text-center text-gray-500">12</td></tr>
+                                <tr><td class="font-semibold">TMRS</td><td class="text-center font-bold text-gray-800 bg-yellow-50/20">7</td><td class="text-center text-gray-500">-</td><td class="text-center text-gray-500">4</td></tr>
+                                <tr><td class="font-semibold">LFMI</td><td class="text-center font-bold text-gray-800 bg-yellow-50/20">3</td><td class="text-center text-gray-500">-</td><td class="text-center text-gray-500">-</td></tr>
+                                <tr><td class="font-semibold">HMA</td><td class="text-center font-bold text-gray-800 bg-yellow-50/20">1</td><td class="text-center text-gray-500">1</td><td class="text-center text-gray-500">3</td></tr>
+                                <tr><td class="font-semibold">ALSL</td><td class="text-center font-bold text-gray-800 bg-yellow-50/20">1</td><td class="text-center text-gray-500">-</td><td class="text-center text-gray-500">5</td></tr>
+                                <tr><td class="font-semibold">WVS</td><td class="text-center font-bold text-gray-800 bg-yellow-50/20">1</td><td class="text-center text-gray-500">-</td><td class="text-center text-gray-500">2</td></tr>
+                                <tr><td class="font-semibold">EXTERNO</td><td class="text-center font-bold text-gray-800 bg-yellow-50/20">1</td><td class="text-center text-gray-500">3</td><td class="text-center text-gray-500">38</td></tr>
+                                <tr><td class="font-semibold text-gray-500">CMOL</td><td class="text-center text-gray-400 bg-yellow-50/20">0</td><td class="text-center text-gray-500">1</td><td class="text-center text-gray-500">-</td></tr>
+                                <tr><td class="font-semibold text-gray-500">JMJ</td><td class="text-center text-gray-400 bg-yellow-50/20">0</td><td class="text-center text-gray-500">3</td><td class="text-center text-gray-500">1</td></tr>
+                                <tr><td class="font-semibold text-gray-500">LNBM</td><td class="text-center text-gray-400 bg-yellow-50/20">-</td><td class="text-center text-gray-500">3</td><td class="text-center text-gray-500">0</td></tr>
+                                <tr><td class="font-semibold text-gray-500">GFC</td><td class="text-center text-gray-400 bg-yellow-50/20">-</td><td class="text-center text-gray-500">2</td><td class="text-center text-gray-500">7</td></tr>
+                                <tr><td class="font-semibold text-gray-500">BSM</td><td class="text-center text-gray-400 bg-yellow-50/20">-</td><td class="text-center text-gray-500">-</td><td class="text-center text-gray-500">6</td></tr>
+                                <tr><td class="font-semibold text-gray-500">ARAA</td><td class="text-center text-gray-400 bg-yellow-50/20">-</td><td class="text-center text-gray-500">-</td><td class="text-center text-gray-500">4</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECÇÃO: ENTRADAS E BASE ATIVA -->
+        <section id="regionais" class="content-section">
+            <div class="bg-slate-800 text-white py-12">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h2 class="text-3xl font-bold mb-2">Entradas & Base Ativa</h2>
+                    <p class="text-slate-300">Volume de Entradas Históricas (Por Objeto e Região) e Evolução da Base</p>
+                </div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 py-10 space-y-12">
+                
+                <!-- Entradas por Objeto e Região -->
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <!-- Tabela Objeto -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+                        <div class="bg-blue-50 px-6 py-4 border-b border-blue-100 flex justify-between items-center">
+                            <h3 class="font-bold text-primary text-lg"><i class="fa-solid fa-chart-pie mr-2"></i> Evolução de Entradas por Objeto</h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Objeto Principal</th>
+                                        <th class="numeric text-primary font-bold bg-blue-50/30">Junho</th>
+                                        <th class="numeric text-gray-500">Maio</th>
+                                        <th class="numeric text-gray-500">Abril</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td class="font-semibold">COLLECTIONS</td><td class="numeric font-bold text-primary bg-blue-50/20">822</td><td class="numeric">677</td><td class="numeric">441</td></tr>
+                                    <tr><td class="font-semibold">CUSTOMER SECURITY</td><td class="numeric font-bold text-primary bg-blue-50/20">616</td><td class="numeric">592</td><td class="numeric">367</td></tr>
+                                    <tr><td class="font-semibold">FRAUD</td><td class="numeric font-bold text-primary bg-blue-50/20">472</td><td class="numeric">472</td><td class="numeric">306</td></tr>
+                                    <tr><td class="font-semibold text-gray-500">DEMAIS OBJETOS</td><td class="numeric font-bold text-gray-600 bg-blue-50/20">301</td><td class="numeric text-gray-500">326</td><td class="numeric text-gray-500">200</td></tr>
+                                </tbody>
+                                <tfoot>
+                                    <tr class="bg-gray-50 border-t-2 border-gray-200">
+                                        <td class="font-bold text-gray-800">Total Geral</td>
+                                        <td class="numeric font-bold text-primary text-lg bg-blue-50/50">2.211</td>
+                                        <td class="numeric font-bold text-gray-600">2.067</td>
+                                        <td class="numeric font-bold text-gray-600">1.314</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tabela Região -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+                        <div class="bg-indigo-50 px-6 py-4 border-b border-indigo-100 flex justify-between items-center">
+                            <h3 class="font-bold text-indigo-800 text-lg"><i class="fa-solid fa-map-location-dot mr-2"></i> Evolução de Entradas por Região</h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Região</th>
+                                        <th class="numeric text-indigo-700 font-bold bg-indigo-50/30">Junho</th>
+                                        <th class="numeric text-gray-500">Maio</th>
+                                        <th class="numeric text-gray-500">Abril</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td class="font-semibold">Nordeste (NE)</td><td class="numeric font-bold text-indigo-700 bg-indigo-50/20">1.049</td><td class="numeric">1.020</td><td class="numeric">641</td></tr>
+                                    <tr><td class="font-semibold">Sudeste (SE)</td><td class="numeric font-bold text-indigo-700 bg-indigo-50/20">780</td><td class="numeric">836</td><td class="numeric">567</td></tr>
+                                    <tr><td class="font-semibold">Norte (N)</td><td class="numeric font-bold text-indigo-700 bg-indigo-50/20">382</td><td class="numeric">211</td><td class="numeric">106</td></tr>
+                                </tbody>
+                                <tfoot>
+                                    <tr class="bg-gray-50 border-t-2 border-gray-200">
+                                        <td class="font-bold text-gray-800">Total Geral</td>
+                                        <td class="numeric font-bold text-indigo-800 text-lg bg-indigo-50/50">2.211</td>
+                                        <td class="numeric font-bold text-gray-600">2.067</td>
+                                        <td class="numeric font-bold text-gray-600">1.314</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Base Ativa Tracker -->
+                <h3 class="font-bold text-gray-800 text-xl border-l-4 border-primary pl-3 mt-8">Evolução Histórica da Base Ativa Regional</h3>
+                <div class="grid md:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm text-center">
+                        <p class="text-gray-500 font-bold uppercase text-xs mb-2">Nordeste (Junho)</p>
+                        <p class="text-xl font-bold text-primary">11.715</p>
+                        <p class="text-[10px] text-gray-400 mt-1 font-medium">Abr: 11.945 | Mai: 12.148</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm text-center">
+                        <p class="text-gray-500 font-bold uppercase text-xs mb-2">Norte (Junho)</p>
+                        <p class="text-xl font-bold text-primary">2.264</p>
+                        <p class="text-[10px] text-gray-400 mt-1 font-medium">Abr: 2.281 | Mai: 2.384</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm text-center">
+                        <p class="text-gray-500 font-bold uppercase text-xs mb-2">Sudeste (Junho)</p>
+                        <p class="text-xl font-bold text-primary">9.173</p>
+                        <p class="text-[10px] text-gray-400 mt-1 font-medium">Abr: 8.523 | Mai: 9.079</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border border-primary shadow-sm text-center bg-blue-50/30">
+                        <p class="text-gray-700 font-bold uppercase text-xs mb-2">Total Global (Junho)</p>
+                        <p class="text-xl font-bold text-gray-800">23.152</p>
+                        <p class="text-[10px] text-gray-500 mt-1 font-bold">Abr: 22.752 | Mai: 23.614</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECÇÃO: METAS & PERFORMANCE -->
+        <section id="financeiro" class="content-section">
+            <div class="bg-cyan-900 text-white py-12">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h2 class="text-3xl font-bold mb-2">Metas & Performance</h2>
+                    <p class="text-cyan-200">Acompanhamento Histórico Consolidado de Êxito, TKM, Acordos e Rankings</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 py-10 space-y-8">
+                
+                <!-- Destaque Ranking Acumulado -->
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 border-l-4 border-l-primary flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-xs font-bold uppercase tracking-wider mb-1">Ranking de Performance (Jun)</p>
+                            <p class="text-3xl font-bold text-gray-800">4º <span class="text-lg font-semibold text-gray-500">Lugar</span></p>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-primary text-xl">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 border-l-4 border-l-cyan-600 flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-xs font-bold uppercase tracking-wider mb-1">Ranking Operacional (Jun)</p>
+                            <p class="text-3xl font-bold text-gray-800">5º <span class="text-lg font-semibold text-gray-500">Lugar</span></p>
+                        </div>
+                        <div class="w-12 h-12 bg-cyan-50 rounded-full flex items-center justify-center text-cyan-600 text-xl">
+                            <i class="fa-solid fa-gears"></i>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-r from-yellow-500 to-yellow-600 p-6 rounded-xl shadow-sm flex items-center justify-between text-white">
+                        <div>
+                            <p class="text-yellow-100 text-xs font-bold uppercase tracking-wider mb-1">Posição Geral (Junho)</p>
+                            <p class="text-3xl font-bold">3º <span class="text-lg font-semibold text-yellow-100">Lugar</span></p>
+                        </div>
+                        <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-white text-xl shadow-inner">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabela Consolidada de Metas e Evolução Mensal -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden mt-8">
+                    <div class="bg-gray-50 px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                        <h3 class="font-bold text-gray-800 text-lg"><i class="fa-solid fa-bullseye text-primary mr-2"></i> Histórico Consolidado de Metas (Abr, Mai, Jun)</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="data-table text-center">
+                            <thead>
+                                <tr>
+                                    <th class="text-left font-bold border-r border-gray-200 bg-gray-100">Mês</th>
+                                    <th class="font-bold text-gray-700">Taxa de Êxito <br><span class="text-xs font-normal text-gray-500">(Real / Meta)</span></th>
+                                    <th class="font-bold text-gray-700">Ticket Médio (TKM) <br><span class="text-xs font-normal text-gray-500">(Real / Meta)</span></th>
+                                    <th class="font-bold text-gray-700">Taxa de Acordo <br><span class="text-xs font-normal text-gray-500">(Real / Meta)</span></th>
+                                    <th class="font-bold text-gray-700 border-l border-gray-200">Tx. Encerramento</th>
+                                    <th class="font-bold text-yellow-700 bg-yellow-50/50 border-l border-gray-200">Ranking Final <br><span class="text-xs font-normal text-gray-500">(Geral | Perf | Op)</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-blue-50/20">
+                                    <td class="text-left font-bold text-primary border-r border-gray-200">Junho</td>
+                                    <td><span class="text-emerald-600 font-bold">77%</span> / <span class="text-gray-500 text-xs">80%</span></td>
+                                    <td><span class="text-emerald-600 font-bold">R$ 902</span> / <span class="text-gray-500 text-xs">R$ 911</span></td>
+                                    <td><span class="text-red-600 font-bold">1%</span> / <span class="text-gray-500 text-xs">7%</span></td>
+                                    <td class="font-bold text-gray-700 border-l border-gray-200">63%</td>
+                                    <td class="bg-yellow-50/50 border-l border-gray-200">
+                                        <span class="font-bold text-yellow-800">3º Geral</span>
+                                        <span class="text-[10px] font-bold text-gray-500 block">4º Perf | 5º Op</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left font-bold text-gray-700 border-r border-gray-200">Maio</td>
+                                    <td><span class="text-emerald-600 font-bold">78%</span> / <span class="text-gray-500 text-xs">81%</span></td>
+                                    <td><span class="text-emerald-600 font-bold">R$ 863</span> / <span class="text-gray-500 text-xs">R$ 909</span></td>
+                                    <td><span class="text-red-600 font-bold">1%</span> / <span class="text-gray-500 text-xs">7%</span></td>
+                                    <td class="font-bold text-gray-700 border-l border-gray-200">62%</td>
+                                    <td class="bg-gray-50/50 border-l border-gray-200">
+                                        <span class="font-bold text-gray-700">3º Geral</span>
+                                        <span class="text-[10px] text-gray-500 block">4º Perf | 5º Op</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left font-bold text-gray-600 border-r border-gray-200">Abril</td>
+                                    <td><span class="text-emerald-600 font-bold">75%</span> / <span class="text-gray-500 text-xs">79%</span></td>
+                                    <td><span class="text-red-600 font-bold">R$ 950</span> / <span class="text-gray-500 text-xs">R$ 910</span></td>
+                                    <td><span class="text-red-600 font-bold">1%</span> / <span class="text-gray-500 text-xs">7%</span></td>
+                                    <td class="font-bold text-gray-600 border-l border-gray-200">60%</td>
+                                    <td class="bg-gray-50/50 border-l border-gray-200">
+                                        <span class="font-bold text-gray-600">4º Geral</span>
+                                        <span class="text-[10px] text-gray-500 block">4º Perf | 5º Op</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Detalhes de Tarefas de Acordo (Visualização em Funil) -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden mt-6">
+                    <div class="bg-purple-50 px-6 py-4 border-b border-purple-100 flex justify-between items-center">
+                        <h3 class="font-bold text-purple-800 text-lg"><i class="fa-solid fa-handshake mr-2"></i> Funil de Acordos</h3>
+                    </div>
+                    <div class="p-6 flex flex-col md:flex-row items-center justify-around gap-6">
+                        <div class="text-center w-full md:w-1/3">
+                            <div class="w-16 h-16 mx-auto bg-gray-100 rounded-full flex items-center justify-center text-gray-500 text-2xl mb-3 shadow-inner">
+                                <i class="fa-solid fa-inbox"></i>
+                            </div>
+                            <p class="text-xs text-gray-500 font-bold uppercase mb-1">Tarefas Recebidas (Cliente)</p>
+                            <p class="text-4xl font-black text-gray-800">277</p>
+                        </div>
+                        <div class="hidden md:flex w-full md:w-1/3 justify-center items-center">
+                            <div class="flex flex-col items-center w-full px-4">
+                                <div class="w-full bg-gray-200 rounded-full h-2.5 mb-2 overflow-hidden shadow-inner">
+                                    <div class="bg-purple-600 h-2.5 rounded-full" style="width: 6.5%"></div>
+                                </div>
+                                <span class="text-[11px] font-bold text-purple-700 uppercase bg-purple-100 border border-purple-200 px-3 py-1 rounded-full"><i class="fa-solid fa-filter mr-1"></i> Conversão: 6,5%</span>
+                            </div>
+                        </div>
+                        <div class="text-center w-full md:w-1/3">
+                            <div class="w-16 h-16 mx-auto bg-purple-100 rounded-full flex items-center justify-center text-purple-600 text-2xl mb-3 shadow-inner">
+                                <i class="fa-solid fa-file-signature"></i>
+                            </div>
+                            <p class="text-xs text-purple-600 font-bold uppercase mb-1">Acordos Celebrados</p>
+                            <p class="text-4xl font-black text-purple-800">18</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECÇÃO: EQUIPE E PRODUTIVIDADE -->
+        <section id="equipe" class="content-section">
+            <div class="bg-slate-900 text-white py-12">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h2 class="text-3xl font-bold mb-2">Equipe & Operacional</h2>
+                    <p class="text-slate-400">Organograma, Migrações, Produtividade Individual e Evolução em Treinamento</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 py-10 space-y-8">
+                
+                <!-- Organograma Structure com Tempos de Treinamento -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h3 class="font-bold text-gray-800 mb-6 uppercase tracking-wider border-b pb-2">Organograma e Estrutura (Junho)</h3>
+                    <div class="grid md:grid-cols-4 gap-6 text-sm">
+                        <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                            <p class="text-xs text-primary font-bold uppercase mb-2">Coordenação & Líderes</p>
+                            <ul class="space-y-1 text-gray-700">
+                                <li><strong>Coordenação:</strong> Adriana</li>
+                                <li><strong>Lid. Operacional:</strong> Rafael Carneiro</li>
+                                <li><strong>Lid. Técnica:</strong> Danielle Alcântara</li>
+                                <li><strong>Estratégico:</strong> Gabriel (Adv), Marina (Est)</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                            <p class="text-xs text-primary font-bold uppercase mb-2">Núcleos de Apoio</p>
+                            <ul class="space-y-1 text-gray-700 text-[11px]">
+                                <li><strong>OBP / OBF:</strong> Carol (Coord), Vitória (Adv) <br>+ Estags: Daniela, Yandra, Yasmin, Jozinara</li>
+                                <li class="pt-2 border-t mt-2 border-gray-200"><strong>Monitoramento:</strong> Marília (Coord) <br>+ Assist: Gennyd, Maria Beatriz, Maria Eduarda <br>+ Estag: Samara</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                            <p class="text-xs text-primary font-bold uppercase mb-2">Movimentações (Junho)</p>
+                            <ul class="space-y-1 text-gray-700 text-[10px]">
+                                <li><span class="text-blue-600 font-bold">Base SE:</span> Pedro (Adv) migrou Operação B</li>
+                                <li><span class="text-blue-600 font-bold">Base BA:</span> Danielle R. (Adv) migrou Operação B</li>
+                                <li><span class="text-blue-600 font-bold">Monitoramento:</span> Mª Eduarda (Ass) migrou</li>
+                                <li><span class="text-blue-600 font-bold">Estagiários migrados:</span> Thalyta, Lucas, Mª Letícia</li>
+                                <li><span class="text-red-500 font-bold">Saídas (Turnover):</span> Williane (Adv), Keyla (Adv)</li>
+                                <li><span class="text-orange-500 font-bold">Férias/Atestados:</span> Marília, Thalyta, Mª Eduarda | Milena (Atestado 12-25/06)</li>
+                            </ul>
+                        </div>
+                        <div class="bg-indigo-50 p-4 rounded-lg border border-indigo-200">
+                            <p class="text-xs text-indigo-700 font-bold uppercase mb-2"><i class="fa-solid fa-graduation-cap mr-1"></i> Projetos & Melhorias</p>
+                            <ul class="space-y-1 text-gray-700 text-xs">
+                                <li><strong>Iniciativas:</strong> IA Parecer, Jarvis</li>
+                                <li><strong>Apoio:</strong> Defesas com parceiro externo</li>
+                                <li><strong>Material:</strong> Playbook da Equipe Online</li>
+                                <li><strong>Treinamento Junho:</strong> Fase de Execução</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produtividade Histórica e Detalhada (Prazos e Compromissos) -->
+                <h3 class="font-bold text-gray-800 text-xl border-l-4 border-primary pl-3 mt-10">Produtividade Individual</h3>
+                
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden mt-6">
+                    <div class="bg-slate-50 px-6 py-4 border-b border-gray-200 flex flex-wrap justify-between items-center gap-4">
+                        <h4 class="font-bold text-slate-800"><i class="fa-solid fa-list-check mr-2 text-primary"></i> Histórico: Abril, Maio e Junho</h4>
+                        <div class="flex gap-4 text-xs font-bold text-gray-600 uppercase bg-white px-3 py-1.5 rounded border border-gray-200 shadow-sm">
+                            <span><span class="text-blue-600 mr-1 text-sm font-black">C</span> Compromissos</span>
+                            <span><span class="text-orange-500 mr-1 text-sm font-black">P</span> Prazos</span>
+                        </div>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="data-table min-w-full text-sm">
+                            <thead>
+                                <tr>
+                                    <th rowspan="2" class="align-middle border-r border-gray-200 bg-white" style="border-bottom-width: 2px;">Região / Profissional</th>
+                                    <th colspan="3" class="text-center font-bold text-primary border-r border-gray-200 bg-blue-50/50">Junho</th>
+                                    <th colspan="3" class="text-center text-gray-700 border-r border-gray-200 bg-white">Maio</th>
+                                    <th colspan="3" class="text-center text-gray-600 bg-gray-50/50">Abril</th>
+                                </tr>
+                                <tr>
+                                    <!-- Junho -->
+                                    <th class="text-center text-xs font-bold text-blue-600 bg-blue-50/50 border-t border-gray-200">C</th>
+                                    <th class="text-center text-xs font-bold text-orange-600 bg-blue-50/50 border-t border-gray-200">P</th>
+                                    <th class="text-center text-xs font-bold text-primary border-r border-t border-gray-200 bg-blue-50/50">Total</th>
+                                    <!-- Maio -->
+                                    <th class="text-center text-xs font-semibold text-gray-500 bg-white border-t border-gray-200">C</th>
+                                    <th class="text-center text-xs font-semibold text-gray-500 bg-white border-t border-gray-200">P</th>
+                                    <th class="text-center text-xs font-bold text-gray-700 border-r border-t border-gray-200 bg-white">Total</th>
+                                    <!-- Abril -->
+                                    <th class="text-center text-xs font-semibold text-gray-500 bg-gray-50/50 border-t border-gray-200">C</th>
+                                    <th class="text-center text-xs font-semibold text-gray-500 bg-gray-50/50 border-t border-gray-200">P</th>
+                                    <th class="text-center text-xs font-bold text-gray-600 bg-gray-50/50 border-t border-gray-200">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- DEMAIS ESTADOS -->
+                                <tr class="bg-gray-100 border-t-2 border-gray-300">
+                                    <td colspan="10" class="font-bold text-gray-800 uppercase text-xs py-2 px-4"><i class="fa-solid fa-map-location-dot mr-2 text-gray-500"></i> Demais Estados</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold text-gray-700 border-r border-gray-200">HMA (Hugo) <span class="inline-block text-[9px] bg-blue-50 border border-blue-200 text-blue-700 px-1.5 py-0.5 rounded font-bold ml-1 align-middle tracking-wider">100% BASE</span></td>
+                                    <td class="text-center bg-blue-50/20 text-gray-700">256</td><td class="text-center bg-blue-50/20 text-gray-700">281</td><td class="text-center font-bold text-primary bg-blue-50/40 border-r border-gray-200">633</td>
+                                    <td class="text-center text-gray-500">222</td><td class="text-center text-gray-500">341</td><td class="text-center font-bold text-gray-700 border-r border-gray-200">563</td>
+                                    <td class="text-center text-gray-400 bg-gray-50/50">125</td><td class="text-center text-gray-400 bg-gray-50/50">159</td><td class="text-center font-bold text-gray-500 bg-gray-50/50">284</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold text-gray-700 border-r border-gray-200">ALSL (Ana Letícia) <span class="inline-block text-[9px] bg-blue-50 border border-blue-200 text-blue-700 px-1.5 py-0.5 rounded font-bold ml-1 align-middle tracking-wider">100% BASE</span></td>
+                                    <td class="text-center bg-blue-50/20 text-gray-700">161</td><td class="text-center bg-blue-50/20 text-gray-700">78</td><td class="text-center font-bold text-primary bg-blue-50/40 border-r border-gray-200">536</td>
+                                    <td class="text-center text-gray-500">269</td><td class="text-center text-gray-500">194</td><td class="text-center font-bold text-gray-700 border-r border-gray-200">463</td>
+                                    <td class="text-center text-gray-400 bg-gray-50/50">221</td><td class="text-center text-gray-400 bg-gray-50/50">191</td><td class="text-center font-bold text-gray-500 bg-gray-50/50">412</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold text-gray-700 border-r border-gray-200">JMJ (Júnior) <span class="inline-block text-[9px] bg-blue-50 border border-blue-200 text-blue-700 px-1.5 py-0.5 rounded font-bold ml-1 align-middle tracking-wider">100% BASE</span></td>
+                                    <td class="text-center bg-blue-50/20 text-gray-700">180</td><td class="text-center bg-blue-50/20 text-gray-700">273</td><td class="text-center font-bold text-primary bg-blue-50/40 border-r border-gray-200">453</td>
+                                    <td class="text-center text-gray-500">228</td><td class="text-center text-gray-500">354</td><td class="text-center font-bold text-gray-700 border-r border-gray-200">582</td>
+                                    <td class="text-center text-gray-400 bg-gray-50/50">133</td><td class="text-center text-gray-400 bg-gray-50/50">218</td><td class="text-center font-bold text-gray-500 bg-gray-50/50">351</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold text-gray-700 border-r border-gray-200">WVS (Williane) <span class="inline-block text-[9px] bg-blue-50 border border-blue-200 text-blue-700 px-1.5 py-0.5 rounded font-bold ml-1 align-middle tracking-wider">100% BASE</span></td>
+                                    <td class="text-center bg-blue-50/20 text-gray-700">163</td><td class="text-center bg-blue-50/20 text-gray-700">242</td><td class="text-center font-bold text-primary bg-blue-50/40 border-r border-gray-200">405</td>
+                                    <td class="text-center text-gray-500">185</td><td class="text-center text-gray-500">183</td><td class="text-center font-bold text-gray-700 border-r border-gray-200">386</td>
+                                    <td class="text-center text-gray-400 bg-gray-50/50">169</td><td class="text-center text-gray-400 bg-gray-50/50">106</td><td class="text-center font-bold text-gray-500 bg-gray-50/50">275</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold text-gray-700 border-r border-gray-200">KES (Keyla) <span class="inline-block text-[9px] bg-blue-50 border border-blue-200 text-blue-700 px-1.5 py-0.5 rounded font-bold ml-1 align-middle tracking-wider">50% BASE</span></td>
+                                    <td class="text-center bg-blue-50/20 text-gray-700">39</td><td class="text-center bg-blue-50/20 text-gray-700">76</td><td class="text-center font-bold text-primary bg-blue-50/40 border-r border-gray-200">115</td>
+                                    <td class="text-center text-gray-500">22</td><td class="text-center text-gray-500">1</td><td class="text-center font-bold text-gray-700 border-r border-gray-200">23</td>
+                                    <td class="text-center text-gray-300 bg-gray-50/50">-</td><td class="text-center text-gray-300 bg-gray-50/50">-</td><td class="text-center font-bold text-gray-300 bg-gray-50/50">-</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold text-gray-700 border-r border-gray-200">LMSA (Leandro) <span class="text-[10px] text-gray-400 uppercase font-normal ml-1">(Assist.)</span></td>
+                                    <td class="text-center bg-blue-50/20 text-gray-700">4</td><td class="text-center bg-blue-50/20 text-gray-700">92</td><td class="text-center font-bold text-gray-600 bg-blue-50/40 border-r border-gray-200">96</td>
+                                    <td class="text-center text-gray-500">1</td><td class="text-center text-gray-500">135</td><td class="text-center font-bold text-gray-700 border-r border-gray-200">136</td>
+                                    <td class="text-center text-gray-400 bg-gray-50/50">1</td><td class="text-center text-gray-400 bg-gray-50/50">135</td><td class="text-center font-bold text-gray-500 bg-gray-50/50">136</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold text-gray-700 border-r border-gray-200">AYESIA <span class="text-[10px] text-gray-400 uppercase font-normal ml-1">(Estag)</span></td>
+                                    <td class="text-center bg-blue-50/20 text-gray-700">119</td><td class="text-center bg-blue-50/20 text-gray-700">35</td><td class="text-center font-bold text-gray-600 bg-blue-50/40 border-r border-gray-200">154</td>
+                                    <td class="text-center text-gray-300">-</td><td class="text-center text-gray-300">-</td><td class="text-center font-bold text-gray-300 border-r border-gray-200">-</td>
+                                    <td class="text-center text-gray-300 bg-gray-50/50">-</td><td class="text-center text-gray-300 bg-gray-50/50">-</td><td class="text-center font-bold text-gray-300 bg-gray-50/50">-</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold text-gray-700 border-r border-gray-200">MARCOS <span class="text-[10px] text-gray-400 uppercase font-normal ml-1">(Estag)</span></td>
+                                    <td class="text-center bg-blue-50/20 text-gray-700">1</td><td class="text-center bg-blue-50/20 text-gray-700">142</td><td class="text-center font-bold text-gray-600 bg-blue-50/40 border-r border-gray-200">143</td>
+                                    <td class="text-center text-gray-300">-</td><td class="text-center text-gray-300">-</td><td class="text-center font-bold text-gray-300 border-r border-gray-200">-</td>
+                                    <td class="text-center text-gray-300 bg-gray-50/50">-</td><td class="text-center text-gray-300 bg-gray-50/50">-</td><td class="text-center font-bold text-gray-300 bg-gray-50/50">-</td>
+                                </tr>
+
+                                <!-- SUDESTE -->
+                                <tr class="bg-gray-100 border-t-2 border-gray-300">
+                                    <td colspan="10" class="font-bold text-gray-800 uppercase text-xs py-2 px-4"><i class="fa-solid fa-map-location-dot mr-2 text-gray-500"></i> Região Sudeste</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold text-gray-700 border-r border-gray-200">GFC (Gabriel) <span class="inline-block text-[9px] bg-blue-50 border border-blue-200 text-blue-700 px-1.5 py-0.5 rounded font-bold ml-1 align-middle tracking-wider">100% BASE</span></td>
+                                    <td class="text-center bg-blue-50/20 text-gray-700">300</td><td class="text-center bg-blue-50/20 text-gray-700">418</td><td class="text-center font-bold text-primary bg-blue-50/40 border-r border-gray-200">718</td>
+                                    <td class="text-center text-gray-500">236</td><td class="text-center text-gray-500">233</td><td class="text-center font-bold text-gray-700 border-r border-gray-200">469</td>
+                                    <td class="text-center text-gray-400 bg-gray-50/50">233</td><td class="text-center text-gray-400 bg-gray-50/50">183</td><td class="text-center font-bold text-gray-500 bg-gray-50/50">416</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold text-gray-700 border-r border-gray-200">AJA (Ana Julia) <span class="inline-block text-[9px] bg-blue-50 border border-blue-200 text-blue-700 px-1.5 py-0.5 rounded font-bold ml-1 align-middle tracking-wider">100% BASE</span></td>
+                                    <td class="text-center bg-blue-50/20 text-gray-700">211</td><td class="text-center bg-blue-50/20 text-gray-700">312</td><td class="text-center font-bold text-primary bg-blue-50/40 border-r border-gray-200">542</td>
+                                    <td class="text-center text-gray-500">98</td><td class="text-center text-gray-500">175</td><td class="text-center font-bold text-gray-700 border-r border-gray-200">273</td>
+                                    <td class="text-center text-gray-400 bg-gray-50/50">103</td><td class="text-center text-gray-400 bg-gray-50/50">79</td><td class="text-center font-bold text-gray-500 bg-gray-50/50">182</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold text-gray-700 border-r border-gray-200">CMOL (Camilla) <span class="inline-block text-[9px] bg-blue-50 border border-blue-200 text-blue-700 px-1.5 py-0.5 rounded font-bold ml-1 align-middle tracking-wider">100% BASE</span></td>
+                                    <td class="text-center bg-blue-50/20 text-gray-700">223</td><td class="text-center bg-blue-50/20 text-gray-700">221</td><td class="text-center font-bold text-primary bg-blue-50/40 border-r border-gray-200">470</td>
+                                    <td class="text-center text-gray-500">130</td><td class="text-center text-gray-500">132</td><td class="text-center font-bold text-gray-700 border-r border-gray-200">262</td>
+                                    <td class="text-center text-gray-400 bg-gray-50/50">132</td><td class="text-center text-gray-400 bg-gray-50/50">78</td><td class="text-center font-bold text-gray-500 bg-gray-50/50">210</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold text-gray-700 border-r border-gray-200">LNBN (Lucas) <span class="inline-block text-[9px] bg-blue-50 border border-blue-200 text-blue-700 px-1.5 py-0.5 rounded font-bold ml-1 align-middle tracking-wider">50% BASE</span></td>
+                                    <td class="text-center bg-blue-50/20 text-gray-700">103</td><td class="text-center bg-blue-50/20 text-gray-700">108</td><td class="text-center font-bold text-primary bg-blue-50/40 border-r border-gray-200">261</td>
+                                    <td class="text-center text-gray-500">149</td><td class="text-center text-gray-500">57</td><td class="text-center font-bold text-gray-700 border-r border-gray-200">206</td>
+                                    <td class="text-center text-gray-400 bg-gray-50/50">103</td><td class="text-center text-gray-400 bg-gray-50/50">106</td><td class="text-center font-bold text-gray-500 bg-gray-50/50">209</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold text-gray-700 border-r border-gray-200">CATARINA <span class="text-[10px] text-gray-400 uppercase font-normal ml-1">(Estag)</span></td>
+                                    <td class="text-center bg-blue-50/20 text-gray-700">0</td><td class="text-center bg-blue-50/20 text-gray-700">50</td><td class="text-center font-bold text-gray-600 bg-blue-50/40 border-r border-gray-200">50</td>
+                                    <td class="text-center text-gray-500">0</td><td class="text-center text-gray-500">124</td><td class="text-center font-bold text-gray-700 border-r border-gray-200">124</td>
+                                    <td class="text-center text-gray-400 bg-gray-50/50">0</td><td class="text-center text-gray-400 bg-gray-50/50">33</td><td class="text-center font-bold text-gray-500 bg-gray-50/50">33</td>
+                                </tr>
+
+                                <!-- BAHIA -->
+                                <tr class="bg-gray-100 border-t-2 border-gray-300">
+                                    <td colspan="10" class="font-bold text-gray-800 uppercase text-xs py-2 px-4"><i class="fa-solid fa-map-location-dot mr-2 text-gray-500"></i> Região Bahia</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold text-gray-700 border-r border-gray-200">GME (Guilherme) <span class="inline-block text-[9px] bg-blue-50 border border-blue-200 text-blue-700 px-1.5 py-0.5 rounded font-bold ml-1 align-middle tracking-wider">100% BASE</span></td>
+                                    <td class="text-center bg-blue-50/20 text-gray-700">340</td><td class="text-center bg-blue-50/20 text-gray-700">249</td><td class="text-center font-bold text-primary bg-blue-50/40 border-r border-gray-200">789</td>
+                                    <td class="text-center text-gray-500">188</td><td class="text-center text-gray-500">180</td><td class="text-center font-bold text-gray-700 border-r border-gray-200">368</td>
+                                    <td class="text-center text-gray-400 bg-gray-50/50">12</td><td class="text-center text-gray-400 bg-gray-50/50">178</td><td class="text-center font-bold text-gray-500 bg-gray-50/50">190</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold text-gray-700 border-r border-gray-200">MESS (Milena) <span class="inline-block text-[9px] bg-blue-50 border border-blue-200 text-blue-700 px-1.5 py-0.5 rounded font-bold ml-1 align-middle tracking-wider">100% BASE</span></td>
+                                    <td class="text-center bg-blue-50/20 text-gray-700">155</td><td class="text-center bg-blue-50/20 text-gray-700">160</td><td class="text-center font-bold text-primary bg-blue-50/40 border-r border-gray-200">421</td>
+                                    <td class="text-center text-gray-500">256</td><td class="text-center text-gray-500">290</td><td class="text-center font-bold text-gray-700 border-r border-gray-200">546</td>
+                                    <td class="text-center text-gray-400 bg-gray-50/50">141</td><td class="text-center text-gray-400 bg-gray-50/50">127</td><td class="text-center font-bold text-gray-500 bg-gray-50/50">268</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold text-gray-700 border-r border-gray-200">LFMI (Laryssa) <span class="inline-block text-[9px] bg-blue-50 border border-blue-200 text-blue-700 px-1.5 py-0.5 rounded font-bold ml-1 align-middle tracking-wider">60% BASE</span></td>
+                                    <td class="text-center bg-blue-50/20 text-gray-700">191</td><td class="text-center bg-blue-50/20 text-gray-700">191</td><td class="text-center font-bold text-primary bg-blue-50/40 border-r border-gray-200">373</td>
+                                    <td class="text-center text-gray-500">54</td><td class="text-center text-gray-500">91</td><td class="text-center font-bold text-gray-700 border-r border-gray-200">145</td>
+                                    <td class="text-center text-gray-300 bg-gray-50/50">-</td><td class="text-center text-gray-300 bg-gray-50/50">-</td><td class="text-center font-bold text-gray-300 bg-gray-50/50">-</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold text-gray-700 border-r border-gray-200">TMRS (Thaís) <span class="inline-block text-[9px] bg-gray-50 border border-gray-200 text-gray-500 px-1.5 py-0.5 rounded font-bold ml-1 align-middle tracking-wider">S/ BASE</span></td>
+                                    <td class="text-center bg-blue-50/20 text-gray-700">104</td><td class="text-center bg-blue-50/20 text-gray-700">123</td><td class="text-center font-bold text-primary bg-blue-50/40 border-r border-gray-200">227</td>
+                                    <td class="text-center text-gray-500">19</td><td class="text-center text-gray-500">88</td><td class="text-center font-bold text-gray-700 border-r border-gray-200">107</td>
+                                    <td class="text-center text-gray-400 bg-gray-50/50">12</td><td class="text-center text-gray-400 bg-gray-50/50">79</td><td class="text-center font-bold text-gray-500 bg-gray-50/50">91</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold text-gray-700 border-r border-gray-200">TAF (Thais F.) <span class="inline-block text-[9px] bg-blue-50 border border-blue-200 text-blue-700 px-1.5 py-0.5 rounded font-bold ml-1 align-middle tracking-wider">50% BASE</span></td>
+                                    <td class="text-center bg-blue-50/20 text-gray-700">26</td><td class="text-center bg-blue-50/20 text-gray-700">74</td><td class="text-center font-bold text-primary bg-blue-50/40 border-r border-gray-200">100</td>
+                                    <td class="text-center text-gray-500">25</td><td class="text-center text-gray-500">19</td><td class="text-center font-bold text-gray-700 border-r border-gray-200">44</td>
+                                    <td class="text-center text-gray-300 bg-gray-50/50">-</td><td class="text-center text-gray-300 bg-gray-50/50">-</td><td class="text-center font-bold text-gray-300 bg-gray-50/50">-</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold text-gray-700 border-r border-gray-200">DÉBORA <span class="text-[10px] text-gray-400 uppercase font-normal ml-1">(Estag)</span></td>
+                                    <td class="text-center bg-blue-50/20 text-gray-700">0</td><td class="text-center bg-blue-50/20 text-gray-700">200</td><td class="text-center font-bold text-gray-600 bg-blue-50/40 border-r border-gray-200">200</td>
+                                    <td class="text-center text-gray-500">1</td><td class="text-center text-gray-500">157</td><td class="text-center font-bold text-gray-700 border-r border-gray-200">158</td>
+                                    <td class="text-center text-gray-400 bg-gray-50/50">0</td><td class="text-center text-gray-400 bg-gray-50/50">19</td><td class="text-center font-bold text-gray-500 bg-gray-50/50">19</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold text-gray-700 border-r border-gray-200">JULIA <span class="text-[10px] text-gray-400 uppercase font-normal ml-1">(Estag)</span></td>
+                                    <td class="text-center bg-blue-50/20 text-gray-700">0</td><td class="text-center bg-blue-50/20 text-gray-700">157</td><td class="text-center font-bold text-gray-600 bg-blue-50/40 border-r border-gray-200">157</td>
+                                    <td class="text-center text-gray-500">0</td><td class="text-center text-gray-500">79</td><td class="text-center font-bold text-gray-700 border-r border-gray-200">79</td>
+                                    <td class="text-center text-gray-400 bg-gray-50/50">0</td><td class="text-center text-gray-400 bg-gray-50/50">113</td><td class="text-center font-bold text-gray-500 bg-gray-50/50">113</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="p-4 bg-gray-50 border-t border-gray-200 space-y-2">
+                        <p class="text-xs text-gray-500"><i class="fa-solid fa-circle-info mr-1 text-blue-500"></i> <strong>Nota (Bahia):</strong> Guilherme é o único advogado com base 100% no mês de junho.</p>
+                        <p class="text-xs text-gray-500"><i class="fa-solid fa-circle-info mr-1 text-blue-500"></i> <strong>Nota (MESS):</strong> Milena esteve em atestado médico do dia 12 ao dia 25 de junho.</p>
+                    </div>
+                </div>
+
+                <!-- Tabela de Evolução dos Novatos -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden mt-8">
+                    <div class="bg-emerald-50 px-6 py-4 border-b border-emerald-100 flex justify-between items-center">
+                        <h3 class="font-bold text-emerald-800 text-lg"><i class="fa-solid fa-seedling mr-2"></i> Evolução por Novato (Treinamento)</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th class="text-left">Novato / Função</th>
+                                    <th class="text-left">Tempo de Casa</th>
+                                    <th class="text-center">% Base Absorvida</th>
+                                    <th class="text-left">Nota / Avaliação</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="font-bold text-gray-800">Camilla (CMOL) <span class="text-xs font-normal text-gray-500 ml-1">- Adv</span></td>
+                                    <td class="text-gray-700">4 meses e 16 dias</td>
+                                    <td class="text-center font-bold text-emerald-600 bg-emerald-50/30">100%</td>
+                                    <td class="text-emerald-700 font-semibold"><i class="fa-solid fa-check-circle mr-1"></i> Satisfatório</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-bold text-gray-800">Ana Julia (AJA) <span class="text-xs font-normal text-gray-500 ml-1">- Adv</span></td>
+                                    <td class="text-gray-700">4 meses e 12 dias</td>
+                                    <td class="text-center font-bold text-emerald-600 bg-emerald-50/30">100%</td>
+                                    <td class="text-emerald-700 font-semibold"><i class="fa-solid fa-check-circle mr-1"></i> Satisfatório</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-bold text-gray-800">Laryssa (LFMI) <span class="text-xs font-normal text-gray-500 ml-1">- Adv</span></td>
+                                    <td class="text-gray-700">4 meses e 10 dias</td>
+                                    <td class="text-center font-bold text-emerald-600 bg-emerald-50/30">100%</td>
+                                    <td class="text-yellow-600 font-semibold"><i class="fa-solid fa-spinner mr-1"></i> Regular — em desenvolvimento</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-bold text-gray-800">Thais (TAF) <span class="text-xs font-normal text-gray-500 ml-1">- Adv</span></td>
+                                    <td class="text-gray-700">2 meses e 10 dias</td>
+                                    <td class="text-center font-bold text-yellow-600 bg-yellow-50/30">50%</td>
+                                    <td class="text-yellow-600 font-semibold"><i class="fa-solid fa-spinner mr-1"></i> Regular — em desenvolvimento</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-bold text-gray-800">Leandro (LMSA) <span class="text-xs font-normal text-gray-500 ml-1">- Ass</span></td>
+                                    <td class="text-gray-700">2 meses</td>
+                                    <td class="text-center font-bold text-orange-500 bg-orange-50/30">35%</td>
+                                    <td class="text-yellow-600 font-semibold"><i class="fa-solid fa-spinner mr-1"></i> Regular — em desenvolvimento</td>
+                                </tr>
+                                <tr class="bg-red-50/30">
+                                    <td class="font-bold text-gray-800 line-through">Keyla (KES) <span class="text-xs font-normal text-gray-500 ml-1">- Adv</span></td>
+                                    <td class="text-gray-500 line-through">1 mês e 10 dias</td>
+                                    <td class="text-center font-bold text-gray-400 bg-red-50/50">35%</td>
+                                    <td class="text-red-600 font-semibold"><i class="fa-solid fa-xmark-circle mr-1"></i> Saiu — Insatisfatório</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Revisões de Treinamento (DAL) -->
+                <div class="grid md:grid-cols-3 gap-6 mt-10">
+                    <div class="md:col-span-2 flex items-center">
+                        <div class="bg-blue-50 border-l-4 border-primary p-6 rounded-r-xl w-full">
+                            <h4 class="font-bold text-gray-800 text-lg mb-2"><i class="fa-solid fa-microscope text-primary mr-2"></i>Revisões de Treinamento a Novatos (Junho)</h4>
+                            <p class="text-sm text-gray-600">Volume de esforço da liderança técnica voltado para a auditoria de prazos e compromissos. <br><br><strong>Advogados revisados:</strong> TAF, LFMI, JUB, CMOL, AJA<br><strong>Estagiários revisados:</strong> JUB, TCS, MLSI, LMME</p>
+                        </div>
+                    </div>
+                    <div class="bg-primary text-white p-6 rounded-2xl flex flex-col justify-center items-center text-center shadow-sm">
+                        <p class="text-4xl font-bold mb-2">303</p>
+                        <p class="text-xs uppercase font-semibold text-blue-200 tracking-wider">Total de Revisões</p>
+                        <div class="flex gap-4 mt-3 text-xs font-medium text-blue-100 bg-white/10 px-4 py-2 rounded-lg">
+                            <span><strong class="text-white">193</strong> Prazos</span>
+                            <span><strong class="text-white">110</strong> Compromissos</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 py-8 mt-8">
+        <div class="max-w-7xl mx-auto px-4 text-center text-gray-500 text-sm">
+            <p>&copy; 2026 - Relatório de Performance Jurídica Institucional</p>
+            <p class="text-xs mt-1">Dados confidenciais. Referência: Maio 2026 e Histórico (Mar-Abr)</p>
+        </div>
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+            // Esconde todas as secções
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Mostra a secção alvo
+            const target = document.getElementById(sectionId);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            // Atualiza os estilos das abas
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+            });
+            const activeBtn = document.getElementById('btn-' + sectionId);
+            if (activeBtn) {
+                activeBtn.classList.add('tab-active');
+            }
+
+            // Rola para o topo de forma suave
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
